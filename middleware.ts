@@ -7,7 +7,7 @@ export function middleware(request: NextRequest) {
   const token = request.cookies.get('token')?.value;
   const { pathname } = request.nextUrl;
 
-  const isProtected = protectedRoutes.some(r => pathname.startsWith(r));
+  const isProtected = pathname === '/' || protectedRoutes.some(r => pathname.startsWith(r));
   const isAuthRoute = authRoutes.some(r => pathname.startsWith(r));
 
   if (isProtected && !token) {
@@ -26,5 +26,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/feeds/:path*', '/login', '/register'],
+  matcher: ['/', '/feeds/:path*', '/login', '/register'],
 };
