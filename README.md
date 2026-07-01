@@ -13,8 +13,12 @@ pnpm dev
 # or
 bun dev
 ```
+### create .env.local file and add the following environment variable
+```
+API_URL=http://localhost:8802/api/app/v1
+```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3402](http://localhost:3402) with your browser to see the result.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
